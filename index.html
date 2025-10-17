@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cup of Joy | Coventry, RI - Where Every Sip Feels Like Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https:// sfonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <style>
+        /* Custom Styles to enhance the home-like feel */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #FDF8F0; /* Creamy base color */
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-wood {
+            background-color: #4A603D; /* Slightly darker sage for better logo contrast */
+        }
+        .bg-oatmeal {
+            background-color: #EAE7E1;
+        }
+        .text-cinnamon {
+            color: #A0522D;
+        }
+        .text-cream {
+            color: #FDF8F0;
+        }
+        .text-sage {
+            color: #5B6F4A; /* Darker Sage for better contrast */
+        }
+        .btn-primary {
+            @apply bg-[#D4AF37] text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-[#c8a02a] transition-transform transform hover:scale-105;
+        }
+        .btn-secondary {
+            @apply bg-transparent border-2 border-[#A0522D] text-[#A0522D] font-bold py-3 px-6 rounded-lg hover:bg-[#A0522D] hover:text-white transition-all;
+        }
+        
+        /* NEW APPROACH: Direct CSS for nav links to fix color issue */
+        a.nav-link {
+            position: relative;
+            font-size: 1.125rem; /* text-lg */
+            transition: color .3s;
+        }
+        /* Set default and visited color */
+        a.nav-link, a.nav-link:visited {
+            color: #FDF8F0; /* cream */
+        }
+        /* Set hover color */
+        a.nav-link:hover {
+            color: #D4AF37; /* gold */
+        }
+        /* Underline effect */
+        a.nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #D4AF37;
+            transition: width .3s;
+        }
+        a.nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1740&auto-format&fit=crop'); /* Original good header image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+        }
+        .newsletter-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1511671785-555e7178b27e?q=80&w=1740&auto=format&fit=crop'); /* New background for newsletter */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .section-title {
+            @apply text-4xl md:text-5xl font-display text-cinnamon text-center mb-4;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-600 text-center max-w-2xl mx-auto mb-12;
+        }
+        /* Custom underline for titles */
+        .title-underline {
+            @apply relative pb-2;
+        }
+        .title-underline::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #D4AF37; /* Muted Gold */
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header & Navigation --><header id="header" class="bg-wood shadow-md fixed w-full top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-3xl font-display font-bold text-cream">
+                Cup of Joy
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#about" class="nav-link">Our Story</a>
+                <a href="#location" class="nav-link">Visit Us</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+            </div>
+            <a href="#order" class="hidden md:inline-block bg-[#D4AF37] text-white py-2 px-4 rounded-md hover:bg-[#c8a02a] transition">Order Online (Soon!)</a>
+             <!-- Mobile Menu Button --><button id="mobile-menu-btn" class="md:hidden text-cream focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu --><div id="mobile-menu" class="hidden md:hidden bg-wood p-4">
+            <a href="#home" class="block py-2 text-cream text-center">Home</a>
+            <a href="#menu" class="block py-2 text-cream text-center">Menu</a>
+            <a href="#about" class="block py-2 text-cream text-center">Our Story</a>
+            <a href="#location" class="block py-2 text-cream text-center">Visit Us</a>
+            <a href="#gallery" class="block py-2 text-cream text-center">Gallery</a>
+            <a href="#order" class="block mt-2 py-2 text-white bg-[#D4AF37] hover:bg-[#c8a02a] rounded-md text-center">Order Online (Soon!)</a>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section id="home" class="hero-bg h-screen flex items-center justify-center text-white text-center pt-20">
+        <div class="bg-black bg-opacity-30 p-10 rounded-lg backdrop-blur-sm">
+            <h1 class="text-5xl md:text-7xl font-display mb-4 leading-tight animate-fade-in-down">Welcome to Cup of Joy</h1>
+            <p class="text-xl md:text-2xl mb-8 animate-fade-in-up">Coventry's Cozy Corner for Coffee & Breakfast.</p>
+            <div class="space-x-4 animate-fade-in-up" style="animation-delay: 0.5s;">
+                <a href="#menu" class="btn-primary">View Our Menu</a>
+                <a href="#location" class="btn-secondary bg-white bg-opacity-20 border-white text-white hover:bg-white hover:text-cinnamon">Visit Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Intro Blurb Section --><section class="py-20 bg-oatmeal">
+            <div class="container mx-auto px-6 text-center reveal">
+                <h2 class="section-title title-underline">Your Cozy Corner in Coventry</h2>
+                <p class="section-subtitle">
+                    At Cup of Joy, we believe coffee is more than just a drink—it’s a warm hug in a mug, especially when paired with a hearty breakfast. We’re a family-owned spot dedicated to serving delicious coffee and homemade breakfast classics where neighbors can connect, relax, and savor life's simple pleasures.
+                </p>
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="The welcoming counter at Cup of Joy with pastries" class="mx-auto rounded-lg shadow-2xl">
+            </div>
+        </section>
+
+        <!-- Menu Highlights Section --><section id="menu" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title title-underline">Handcrafted with Love</h2>
+                <p class="section-subtitle">A few of our favorites, from morning brews to breakfast bites. Full menu available in-store.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Menu Item 1: Cinnamon Spice Latte --><div class="bg-white rounded-lg shadow-lg overflow-hidden text-center reveal" data-sr-delay="100">
+                        <img src="https://images.unsplash.com/photo-1517959105821-eaf2591984ca?q=80&w=400&auto=format&fit=crop" alt="Cinnamon Spice Latte" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-display text-cinnamon mb-2">Cinnamon Spice Latte</h3>
+                            <p class="text-gray-600 mb-4">Our signature espresso with steamed milk and a sweet, warming touch of cinnamon and spice.</p>
+                        </div>
+                    </div>
+                    <!-- Menu Item 2: The Coventry Sandwich --><div class="bg-white rounded-lg shadow-lg overflow-hidden text-center reveal" data-sr-delay="200">
+                        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=400&auto=format&fit=crop" alt="The Coventry Breakfast Sandwich" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-display text-cinnamon mb-2">The Coventry Sandwich</h3>
+                            <p class="text-gray-600 mb-4">Local farm-fresh egg, sharp cheddar, and your choice of bacon or sausage on a toasted brioche bun.</p>
+                        </div>
+                    </div>
+                    <!-- Menu Item 3: Buttermilk Pancakes --><div class="bg-white rounded-lg shadow-lg overflow-hidden text-center reveal" data-sr-delay="300">
+                        <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?q=80&w=400&auto=format&fit=crop" alt="Buttermilk Pancakes" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-display text-cinnamon mb-2">Buttermilk Pancakes</h3>
+                            <p class="text-gray-600 mb-4">A fluffy stack of three pancakes served with real Rhode Island maple syrup and butter.</p>
+                        </div>
+                    </div>
+                    <!-- Menu Item 4: House Blend Coffee --><div class="bg-white rounded-lg shadow-lg overflow-hidden text-center reveal" data-sr-delay="400">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=400&auto=format&fit=crop" alt="Classic Drip Coffee" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-display text-cinnamon mb-2">House Blend Coffee</h3>
+                            <p class="text-gray-600 mb-4">A smooth, balanced brew from local RI roasters. The perfect start to any day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section --><section class="py-20 bg-oatmeal">
+            <div class="container mx-auto px-6 reveal">
+                <h2 class="section-title title-underline">Kind Words from Our Neighbors</h2>
+                <div class="grid md:grid-cols-3 gap-8 mt-12 text-center">
+                    <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-sage">
+                        <p class="text-gray-600 italic">"This place is my new home away from home. The coffee is fantastic, but the atmosphere is what keeps me coming back. It’s just so... comforting."</p>
+                        <p class="mt-4 font-bold text-cinnamon">- Sarah L.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-sage">
+                        <p class="text-gray-600 italic">"Finally, a coffee shop with real soul! The owners are the sweetest people, and you can taste the love in their breakfast sandwiches. A true Coventry gem."</p>
+                        <p class="mt-4 font-bold text-cinnamon">- Mike R.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-sage">
+                        <p class="text-gray-600 italic">"The perfect spot to unwind with a book and a delicious latte. It feels like stepping into a friend's cozy kitchen. Highly recommend!"</p>
+                        <p class="mt-4 font-bold text-cinnamon">- Emily C.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Our Story Section --><section id="about" class="py-20">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 reveal">
+                    <img src="https://images.unsplash.com/photo-1525193612562-02e0b92d8b5e?q=80&w=600&auto=format&fit=crop" alt="The friendly owners of Cup of Joy" class="rounded-lg shadow-2xl w-full h-full object-cover">
+                </div>
+                <div class="md:w-1/2 reveal">
+                    <h2 class="section-title text-left title-underline">Brewed from a Dream</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Cup of Joy started with a simple idea: what if a coffee shop could feel less like a business and more like a community living room? We're a husband and wife team who poured our life savings and a whole lot of love into creating a space that feels warm, genuine, and full of heart—serving food that tastes like home.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        We proudly serve beans from Rhode Island's best local roasters and partner with nearby bakers for our fresh pastries. Every cup we pour is a tribute to the community we love. Thank you for being part of our story.
+                    </p>
+                    <a href="#location" class="btn-primary">Come Say Hello!</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Hours Section --><section id="location" class="py-20 bg-oatmeal">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title title-underline">Come on Over!</h2>
+                <p class="section-subtitle">We've saved a seat for you. Find us in the heart of Coventry.</p>
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Map --><div class="lg:w-1/2 h-96 reveal">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47754.91230139265!2d-71.60338980356555!3d41.69614488806283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e4435835b7e989%3A0x6b3a62854b868352!2sCoventry%2C%20RI!5e0!3m2!1sen!2sus!4v1668800922841!5m2!1sen!2sus" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="rounded-lg shadow-md">
+                        </iframe>
+                    </div>
+                    <!-- Info & Hours --><div class="lg:w-1/2 bg-white p-8 rounded-lg shadow-lg reveal">
+                        <h3 class="text-3xl font-display text-cinnamon mb-6">Visit Our Cafe</h3>
+                        <div class="space-y-4 text-lg">
+                            <p><strong>Address:</strong><br>1532 Main St, Coventry, RI 02816</p>
+                            <p><strong>Phone:</strong><br>(401) 555-1234</p>
+                            <div>
+                                <h4 class="font-bold mb-2">Hours:</h4>
+                                <ul class="list-disc list-inside text-gray-700">
+                                    <li>Monday - Friday: 6:30 AM - 5:00 PM</li>
+                                    <li>Saturday: 7:00 AM - 4:00 PM</li>
+                                    <li>Sunday: 8:00 AM - 2:00 PM</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section --><section id="gallery" class="py-20">
+            <div class="container mx-auto px-6 reveal">
+                <h2 class="section-title title-underline">Moments of Joy</h2>
+                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+                    <div class="overflow-hidden rounded-lg shadow-md"><img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?q=80&w=500&auto=format&fit=crop" alt="Latte art" class="hover:scale-110 transition-transform duration-300 w-full h-full object-cover"></div>
+                    <div class="overflow-hidden rounded-lg shadow-md"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=500&auto=format&fit=crop" alt="A hearty breakfast plate" class="hover:scale-110 transition-transform duration-300 w-full h-full object-cover"></div>
+                    <div class="overflow-hidden rounded-lg shadow-md"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=500&auto=format&fit=crop" alt="Cozy seating corner" class="hover:scale-110 transition-transform duration-300 w-full h-full object-cover"></div>
+                    <div class="overflow-hidden rounded-lg shadow-md"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=500&auto=format&fit=crop" alt="Freshly baked muffins" class="hover:scale-110 transition-transform duration-300 w-full h-full object-cover"></div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section --><section id="order" class="py-20 newsletter-bg text-white">
+            <div class="container mx-auto px-6 text-center reveal">
+                 <h2 class="text-4xl md:text-5xl font-display mb-4">Join the Joy Club</h2>
+                 <p class="max-w-xl mx-auto mb-8">Get updates on seasonal drinks, special events, and exclusive offers delivered right to your inbox. No spam, just joy.</p>
+                 <form class="max-w-lg mx-auto flex flex-col sm:flex-row gap-4">
+                     <input type="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-white">
+                     <button type="submit" class="btn-primary w-full sm:w-auto">Subscribe</button>
+                 </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="bg-wood text-cream pt-12 pb-8">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-3xl font-display font-bold mb-4">Cup of Joy</h3>
+            <p class="mb-6">1532 Main St, Coventry, RI 02816 | (401) 555-1234</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="hover:text-[#D4AF37] transition-colors"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266.058 1.644.07 4.85.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.058-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg></a>
+                <a href="#" class="hover:text-[#D4AF37] transition-colors"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
+            </div>
+            <p class="text-sm text-gray-400">&copy; 2025 Cup of Joy. All Rights Reserved. Made with ❤️ in Coventry.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Header on Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ScrollReveal Animations
+        ScrollReveal().reveal('.reveal', {
+            delay: 200,
+            distance: '50px',
+            duration: 800,
+            easing: 'ease-in-out',
+            origin: 'bottom',
+            reset: false
+        });
+    </script>
+</body>
+</html>
+
