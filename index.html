@@ -6,7 +6,7 @@
     <title>Cup of Joy | Coventry, RI - Where Every Sip Feels Like Home</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https:// sfonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
     <style>
@@ -70,16 +70,22 @@
         }
 
         .hero-bg {
-            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1740&auto-format&fit=crop'); /* Original good header image */
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1740&auto=format&fit=crop'); /* Original good header image */
             background-size: cover;
             background-position: center;
-            background-attachment: fixed; /* Parallax effect */
+            background-attachment: fixed; /* Parallax effect for desktop */
+        }
+        /* Fix for mobile parallax bug */
+        @media (max-width: 768px) {
+            .hero-bg, .newsletter-bg {
+                background-attachment: scroll;
+            }
         }
         .newsletter-bg {
             background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1511671785-555e7178b27e?q=80&w=1740&auto=format&fit=crop'); /* New background for newsletter */
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+            background-attachment: fixed; /* Parallax effect for desktop */
         }
         .section-title {
             @apply text-4xl md:text-5xl font-display text-cinnamon text-center mb-4;
@@ -215,7 +221,7 @@
         <!-- About / Our Story Section --><section id="about" class="py-20">
             <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
                 <div class="md:w-1/2 reveal">
-                    <img src="https://images.unsplash.com/photo-1525193612562-02e0b92d8b5e?q=80&w=600&auto=format&fit=crop" alt="The friendly owners of Cup of Joy" class="rounded-lg shadow-2xl w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1579503463429-2a91d7537b13?q=80&w=600&auto=format&fit=crop" alt="The friendly owners of Cup of Joy" class="rounded-lg shadow-2xl w-full h-full object-cover">
                 </div>
                 <div class="md:w-1/2 reveal">
                     <h2 class="section-title text-left title-underline">Brewed from a Dream</h2>
